@@ -255,6 +255,7 @@ export class MemStorage implements IStorage {
       ...insertUser, 
       id, 
       avatar: insertUser.avatar || null,
+      isActive: insertUser.isActive !== undefined ? insertUser.isActive : true,
       createdAt: new Date() 
     };
     this.users.set(id, user);
@@ -294,7 +295,9 @@ export class MemStorage implements IStorage {
     const attendance: Attendance = { 
       ...insertAttendance, 
       id,
-      status: insertAttendance.status || "clocked_out"
+      status: insertAttendance.status || "clocked_out",
+      clockIn: insertAttendance.clockIn || null,
+      clockOut: insertAttendance.clockOut || null
     };
     this.attendance.set(id, attendance);
     return attendance;
@@ -325,6 +328,7 @@ export class MemStorage implements IStorage {
       id, 
       progress: insertTask.progress || 0,
       status: insertTask.status || "todo",
+      description: insertTask.description || null,
       createdAt: new Date() 
     };
     this.tasks.set(id, task);
@@ -378,7 +382,8 @@ export class MemStorage implements IStorage {
       ...insertBreak, 
       id,
       duration: insertBreak.duration || null,
-      justification: insertBreak.justification || null
+      justification: insertBreak.justification || null,
+      endTime: insertBreak.endTime || null
     };
     this.breaks.set(id, breakData);
     return breakData;
