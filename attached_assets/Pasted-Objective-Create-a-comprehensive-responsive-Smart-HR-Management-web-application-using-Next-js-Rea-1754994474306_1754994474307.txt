@@ -1,0 +1,46 @@
+Objective: Create a comprehensive, responsive Smart HR Management web application using Next.js, React, TypeScript, and Tailwind CSS with ShadCN UI components. The application is designed for a Nigerian company and should feature two distinct user roles: Employee and Manager.
+
+Global Requirements:
+
+Authentication: Implement separate login flows for Employees and Managers, along with an onboarding page for new users.
+Styling: The application must have a modern, dark-themed UI. All components should be responsive and function seamlessly on both web and mobile devices, with no text or element overflowing its container. Use Nigerian Naira (₦) as the currency symbol and populate the app with common Nigerian names.
+Navigation: A collapsible sidebar should be the primary navigation method.
+Create a dashboard for employees with the following functionalities:
+
+Profile Card: Displays the employee's avatar, full name, role, and department.
+Attendance Card:
+Allows employees to "Clock In" and "Clock Out."
+Both actions must trigger a confirmation dialog that simulates geofence and biometric verification to ensure the employee is at a valid work location.
+Displays the current status (Clocked In/Out) and the time of the last clock-in.
+Payroll Card:
+Shows an estimated payroll summary for the current period in Nigerian Naira (₦).
+Includes a visual breakdown of bonuses and deductions.
+Task Management Card:
+Lists all tasks assigned to the employee with their deadline and a progress bar.
+For "To Do" tasks, a "Start Task" button should be present. Clicking it must simulate a geofence check before changing the status to "In Progress."
+For "In Progress" tasks, an interactive slider must be available for the employee to update their task completion percentage.
+When a task reaches 100%, its status automatically updates to "Done."
+Dynamically display the count of pending tasks.
+Break Management Card:
+Allows employees to start and end breaks for "Restroom," "Lunch," and "Emergency."
+Starting an "Emergency" break requires the employee to provide a justification in a dialog.
+A timer must display the duration of the current break.
+A history log shows all breaks taken during the shift with their type and duration.
+Create a separate, more comprehensive dashboard for managers. Navigation should be handled via dedicated pages in the sidebar, not tabs.
+
+Dashboard Home: Provide an at-a-glance overview of key metrics like total overtime hours, break violations, and bonuses awarded.
+Employees Page:
+Display a list of all employees with their name, email, role, status (e.g., Active, On Leave), and avatar.
+Each employee row must have a dropdown "Actions" menu with three fully functional options:
+View Details: Opens a dialog showing a detailed view of the employee, including their profile information, clock-in status, and a summary of their recent tasks.
+Assign Task: Opens a dialog where the manager can define a new task (title, description, deadline) and assign it to that specific employee.
+Delete: An option to remove the employee.
+Tasks Page:
+Display a master table of all tasks assigned to all employees.
+Each row should show the task title, the assigned employee, the current status (To Do, In Progress, Done) via a badge, a progress bar reflecting the completion percentage, and the deadline.
+Reports Page:
+Provide cards to generate and export key business reports, such as a "Payroll Report" (CSV) and an "Attendance Report" (PDF).
+Settings Page:
+Implement UI for managing company-wide settings, including:
+Geofence Settings: A section to add and view GPS-based work perimeters.
+Departments & Roles: A section to add and manage company departments.
