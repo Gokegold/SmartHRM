@@ -19,7 +19,7 @@ export default function EmployeeDetailsModal({ employee, isOpen, onClose }: Empl
     enabled: isOpen && !!employee,
   });
 
-  const tasks: Task[] = tasksData?.tasks?.filter((task: any) => task.assigneeId === employee.id) || [];
+  const tasks: Task[] = (tasksData as any)?.tasks?.filter((task: any) => task.assigneeId === employee.id) || [];
   const recentTasks = tasks.slice(0, 3); // Show only 3 most recent tasks
 
   return (

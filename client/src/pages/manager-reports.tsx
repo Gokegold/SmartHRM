@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { FileText, Download, BarChart3 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -166,7 +167,7 @@ export default function ManagerReports() {
                   <p className="text-xs text-slate-400">Generated on Dec 11, 2023</p>
                 </div>
               </div>
-              <Badge className="bg-emerald-500/20 text-emerald-300">Completed</Badge>
+              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-300/30">Completed</Badge>
             </div>
 
             <div className="flex items-center justify-between p-4 bg-slate-700/50 rounded-lg">
@@ -177,7 +178,7 @@ export default function ManagerReports() {
                   <p className="text-xs text-slate-400">Generated on Nov 30, 2023</p>
                 </div>
               </div>
-              <Badge className="bg-emerald-500/20 text-emerald-300">Completed</Badge>
+              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-300/30">Completed</Badge>
             </div>
 
             <div className="flex items-center justify-between p-4 bg-slate-700/50 rounded-lg">
@@ -188,7 +189,7 @@ export default function ManagerReports() {
                   <p className="text-xs text-slate-400">Generated on Oct 15, 2023</p>
                 </div>
               </div>
-              <Badge className="bg-emerald-500/20 text-emerald-300">Completed</Badge>
+              <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-300/30">Completed</Badge>
             </div>
           </div>
         </CardContent>

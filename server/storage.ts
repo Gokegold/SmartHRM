@@ -254,6 +254,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id, 
+      avatar: insertUser.avatar || null,
       createdAt: new Date() 
     };
     this.users.set(id, user);
@@ -290,7 +291,11 @@ export class MemStorage implements IStorage {
 
   async createAttendance(insertAttendance: InsertAttendance): Promise<Attendance> {
     const id = randomUUID();
-    const attendance: Attendance = { ...insertAttendance, id };
+    const attendance: Attendance = { 
+      ...insertAttendance, 
+      id,
+      status: insertAttendance.status || "clocked_out"
+    };
     this.attendance.set(id, attendance);
     return attendance;
   }
@@ -318,6 +323,8 @@ export class MemStorage implements IStorage {
     const task: Task = { 
       ...insertTask, 
       id, 
+      progress: insertTask.progress || 0,
+      status: insertTask.status || "todo",
       createdAt: new Date() 
     };
     this.tasks.set(id, task);
@@ -367,7 +374,12 @@ export class MemStorage implements IStorage {
   // Break methods
   async createBreak(insertBreak: InsertBreak): Promise<Break> {
     const id = randomUUID();
-    const breakData: Break = { ...insertBreak, id };
+    const breakData: Break = { 
+      ...insertBreak, 
+      id,
+      duration: insertBreak.duration || null,
+      justification: insertBreak.justification || null
+    };
     this.breaks.set(id, breakData);
     return breakData;
   }
@@ -402,7 +414,12 @@ export class MemStorage implements IStorage {
 
   async createPayroll(insertPayroll: InsertPayroll): Promise<Payroll> {
     const id = randomUUID();
-    const payroll: Payroll = { ...insertPayroll, id };
+    const payroll: Payroll = { 
+      ...insertPayroll, 
+      id,
+      bonuses: insertPayroll.bonuses || "0",
+      deductions: insertPayroll.deductions || "0"
+    };
     this.payroll.set(id, payroll);
     return payroll;
   }
@@ -439,7 +456,11 @@ export class MemStorage implements IStorage {
 
   async createRole(insertRole: InsertRole): Promise<Role> {
     const id = randomUUID();
-    const role: Role = { ...insertRole, id };
+    const role: Role = { 
+      ...insertRole, 
+      id,
+      departmentId: insertRole.departmentId || null
+    };
     this.roles.set(id, role);
     return role;
   }

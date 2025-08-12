@@ -47,7 +47,7 @@ export default function ManagerEmployees() {
     },
   });
 
-  const employees: Employee[] = employeesData?.employees || [];
+  const employees: Employee[] = (employeesData as any)?.employees || [];
 
   const handleViewDetails = (employee: Employee) => {
     setSelectedEmployee(employee);

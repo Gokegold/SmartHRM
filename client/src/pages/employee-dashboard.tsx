@@ -108,11 +108,11 @@ export default function EmployeeDashboard() {
     },
   });
 
-  const tasks: Task[] = tasksData?.tasks || [];
-  const attendance: Attendance | null = attendanceData?.attendance || null;
-  const payroll: Payroll | null = payrollData?.payroll || null;
-  const activeBreak: Break | null = activeBreakData?.break || null;
-  const breakHistory: Break[] = breakHistoryData?.breaks || [];
+  const tasks: Task[] = (tasksData as any)?.tasks || [];
+  const attendance: Attendance | null = (attendanceData as any)?.attendance || null;
+  const payroll: Payroll | null = (payrollData as any)?.payroll || null;
+  const activeBreak: Break | null = (activeBreakData as any)?.break || null;
+  const breakHistory: Break[] = (breakHistoryData as any)?.breaks || [];
 
   const handleClockAction = (action: "clock-in" | "clock-out") => {
     setGeofenceAction(action);
@@ -279,7 +279,7 @@ export default function EmployeeDashboard() {
                   {task.status === "todo" ? (
                     <Button 
                       className="w-full bg-blue-600 hover:bg-blue-700"
-                      onClick={() => handleClockAction("start-task")}
+                      onClick={() => handleTaskProgressUpdate(task.id, 10)}
                     >
                       <Play className="w-4 h-4 mr-2" />
                       Start Task

@@ -12,7 +12,7 @@ export const users = pgTable("users", {
   role: text("role").notNull(), // "employee" | "manager"
   department: text("department").notNull(),
   position: text("position").notNull(),
-  avatar: text("avatar"),
+  avatar: text("avatar").default(""),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -44,19 +44,19 @@ export const breaks = pgTable("breaks", {
   type: text("type").notNull(), // "restroom" | "lunch" | "emergency"
   startTime: timestamp("start_time").notNull(),
   endTime: timestamp("end_time"),
-  duration: integer("duration"), // in minutes
-  justification: text("justification"), // required for emergency breaks
+  duration: integer("duration").default(0), // in minutes
+  justification: text("justification").default(""), // required for emergency breaks
   date: text("date").notNull(), // YYYY-MM-DD format
 });
 
 export const payroll = pgTable("payroll", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id),
-  baseSalary: decimal("base_salary", { precision: 10, scale: 2 }).notNull(),
-  bonuses: decimal("bonuses", { precision: 10, scale: 2 }).notNull().default("0"),
-  deductions: decimal("deductions", { precision: 10, scale: 2 }).notNull().default("0"),
+  baseSalary: text("base_salary").notNull(),
+  bonuses: text("bonuses").notNull().default("0"),
+  deductions: text("deductions").notNull().default("0"),
   period: text("period").notNull(), // "YYYY-MM" format
-  estimatedAmount: decimal("estimated_amount", { precision: 10, scale: 2 }).notNull(),
+  estimatedAmount: text("estimated_amount").notNull(),
 });
 
 export const departments = pgTable("departments", {
@@ -67,14 +67,14 @@ export const departments = pgTable("departments", {
 export const roles = pgTable("roles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull().unique(),
-  departmentId: varchar("department_id").references(() => departments.id),
+  departmentId: varchar("department_id").references(() => departments.id).default(""),
 });
 
 export const geofences = pgTable("geofences", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
-  latitude: decimal("latitude", { precision: 10, scale: 8 }).notNull(),
-  longitude: decimal("longitude", { precision: 11, scale: 8 }).notNull(),
+  latitude: text("latitude").notNull(),
+  longitude: text("longitude").notNull(),
   radius: integer("radius").notNull(), // in meters
 });
 
