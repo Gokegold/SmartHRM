@@ -27,7 +27,7 @@ export default function Header() {
               {user.role === "manager" ? "Manager Dashboard" : "Dashboard"}
             </h2>
             <p className="text-slate-400 text-sm mt-1">
-              Welcome back, {user.fullName.split(' ')[0]}!
+              Welcome back, {user.fullName?.split(' ')[0] || user.username}!
             </p>
           </div>
         </div>
