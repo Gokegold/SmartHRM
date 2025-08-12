@@ -47,9 +47,9 @@ export default function ManagerSettings() {
     queryKey: ["/api/roles"],
   });
 
-  const geofences: Geofence[] = geofencesData?.geofences || [];
-  const departments: Department[] = departmentsData?.departments || [];
-  const roles: Role[] = rolesData?.roles || [];
+  const geofences: Geofence[] = (geofencesData as any)?.geofences || [];
+  const departments: Department[] = (departmentsData as any)?.departments || [];
+  const roles: Role[] = (rolesData as any)?.roles || [];
 
   // Geofence form
   const geofenceForm = useForm<GeofenceFormData>({

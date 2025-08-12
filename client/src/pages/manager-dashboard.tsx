@@ -13,7 +13,7 @@ export default function ManagerDashboard() {
     queryKey: ["/api/dashboard/metrics"],
   });
 
-  const metrics = metricsData?.metrics || {
+  const metrics = (metricsData as any)?.metrics || {
     totalEmployees: 0,
     overtimeHours: 0,
     breakViolations: 0,

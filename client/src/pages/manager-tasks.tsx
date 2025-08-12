@@ -42,7 +42,7 @@ export default function ManagerTasks() {
     },
   });
 
-  const tasks: TaskWithDetails[] = tasksData?.tasks || [];
+  const tasks: TaskWithDetails[] = (tasksData as any)?.tasks || [];
 
   const handleDeleteTask = (task: TaskWithDetails) => {
     if (confirm(`Are you sure you want to delete "${task.title}"?`)) {

@@ -37,7 +37,7 @@ export default function AssignTaskModal({ employee, isOpen, onClose }: AssignTas
     enabled: isOpen && !employee,
   });
 
-  const employees: Employee[] = employeesData?.employees || [];
+  const employees: Employee[] = (employeesData as any)?.employees || [];
 
   const form = useForm<TaskFormData>({
     resolver: zodResolver(taskFormSchema),
@@ -133,6 +133,7 @@ export default function AssignTaskModal({ employee, isOpen, onClose }: AssignTas
                   <FormControl>
                     <Textarea 
                       {...field}
+                      value={field.value || ""}
                       placeholder="Task description..."
                       rows={3}
                       className="bg-slate-700 border-slate-600 text-slate-100 placeholder-slate-400 resize-none"
